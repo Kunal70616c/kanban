@@ -1,40 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kanban
 
-## Getting Started
+A minimal, personal kanban board for the web. No accounts, no backend, no clutter. Your board lives in your browser.
 
-First, run the development server:
+**Live:** https://kunal70616c.github.io/kanban/
+
+## Features
+
+- Three columns: **Open**, **In Progress**, **Done**
+- Drag and drop between and within columns, with keyboard support
+- Inline add, edit and delete
+- Optional description and plain-text assignee on each card
+- Saved automatically in your browser (localStorage)
+- Export and import your board as JSON for backups
+- Random productivity quote on each visit
+- Dark, minimal UI with a subtle parallax star background (respects reduced-motion settings)
+
+## Tech stack
+
+- [Next.js](https://nextjs.org/) (static export) and TypeScript
+- [Tailwind CSS](https://tailwindcss.com/)
+- [dnd-kit](https://dndkit.com/) for drag and drop
+- [Framer Motion](https://www.framer.com/motion/) for animation
+- [Lucide](https://lucide.dev/) icons
+- GitHub Pages and GitHub Actions for hosting and deploys
+
+## Getting started
 
 ```bash
+git clone https://github.com/Kunal70616c/kanban.git
+cd kanban
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000/kanban. The `/kanban` path comes from `basePath` in `next.config.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/            # layout, page, icon, global styles
+  components/     # Board, Column, SortableCard, CardView, QuoteBlock, Background
+  hooks/useBoard  # board state and persistence
+  lib/            # types, storage (localStorage + export/import), quotes
+```
 
-## Learn More
+## Your data
 
-To learn more about Next.js, take a look at the following resources:
+Everything is stored in your browser's localStorage under the key `kanban:v1`. Nothing is sent to a server, and nobody else can see your board.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Data is per browser and per device.
+- Clearing site data wipes the board. Private windows don't keep it.
+- Safari may clear storage for sites not visited in about a week.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use **Export** regularly to keep a backup, and **Import** to restore one.
 
-## Deploy on Vercel
+## Deploying your own
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Fork this repo.
+2. In the fork, go to Settings, then Pages, and set Source to **GitHub Actions**.
+3. If your repo isn't named `kanban`, change `basePath` in `next.config.ts` to match (or remove it if you're deploying to the root of a domain).
+4. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds and deploys the site.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Customizing
 
+- **Quotes:** edit `src/lib/quotes.ts`.
+- **Columns:** edit `COLUMNS` and the `ColumnId` type in `src/lib/types.ts`. Existing exports from old column setups won't import cleanly, so bump the `version` if you change the shape.
+- **Background:** tweak the star layers in `src/components/Background.tsx`.
 
+## License
 
-Just A Little Message To Trigger a Build
+MIT. See [LICENSE](LICENSE).
