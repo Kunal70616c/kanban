@@ -23,21 +23,21 @@ export function Column({ id, title, cards, onAdd, onUpdate, onDelete }: Props) {
   const submit = () => {
     if (!text.trim()) return;
     onAdd(id, text);
-    setText(""); // stay open so you can add several in a row
+    setText("");
   };
 
   return (
     <section
-      className={`flex flex-col rounded-2xl border bg-white/[0.015] p-3 transition-colors ${
-        isOver ? "border-white/25" : "border-white/[0.07]"
+      className={`flex min-h-[28rem] flex-col rounded-2xl border bg-white/[0.02] p-4 backdrop-blur-sm transition-colors sm:p-5 ${
+        isOver ? "border-white/25" : "border-white/[0.08]"
       }`}
     >
-      <header className="mb-3 flex items-center justify-between px-1">
-        <h2 className="text-xs font-medium uppercase tracking-widest text-white/50">{title}</h2>
-        <span className="text-xs tabular-nums text-white/30">{cards.length}</span>
+      <header className="mb-4 flex items-center justify-between px-1">
+        <h2 className="text-sm font-medium uppercase tracking-widest text-white/50">{title}</h2>
+        <span className="text-sm tabular-nums text-white/30">{cards.length}</span>
       </header>
 
-      <div ref={setNodeRef} className="flex min-h-24 flex-1 flex-col gap-2">
+      <div ref={setNodeRef} className="flex min-h-48 flex-1 flex-col gap-3">
         <SortableContext items={cards.map((c) => c.id)} strategy={verticalListSortingStrategy}>
           {cards.map((card) => (
             <SortableCard key={card.id} card={card} onUpdate={onUpdate} onDelete={onDelete} />
@@ -61,14 +61,14 @@ export function Column({ id, title, cards, onAdd, onUpdate, onDelete }: Props) {
             if (!text.trim()) setAdding(false);
           }}
           placeholder="Card title, then Enter"
-          className="mt-2 w-full rounded-lg border border-white/20 bg-black/30 px-3 py-2 text-sm outline-none placeholder:text-white/25"
+          className="mt-3 w-full rounded-lg border border-white/20 bg-black/30 px-4 py-3 text-base outline-none placeholder:text-white/25"
         />
       ) : (
         <button
           onClick={() => setAdding(true)}
-          className="mt-2 flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm text-white/40 transition-colors hover:bg-white/5 hover:text-white"
+          className="mt-3 flex items-center gap-2 rounded-lg px-3 py-2.5 text-base text-white/40 transition-colors hover:bg-white/5 hover:text-white"
         >
-          <Plus size={14} /> Add card
+          <Plus size={16} /> Add card
         </button>
       )}
     </section>

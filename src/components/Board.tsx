@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { QuoteBlock } from "./QuoteBlock";
 import {
   DndContext,
   DragEndEvent,
@@ -75,30 +76,10 @@ export default function Board() {
   const activeCard = activeId ? board.cards[activeId] : null;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <header className="mb-8 flex items-center justify-between">
-        <h1 className="text-lg font-semibold tracking-tight">Kanban</h1>
-        <div className="flex gap-2 text-xs">
-          <button
-            onClick={() => exportBoard(board)}
-            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-white/60 transition-colors hover:border-white/25 hover:text-white"
-          >
-            <Download size={13} /> Export
-          </button>
-          <button
-            onClick={() => fileRef.current?.click()}
-            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-white/60 transition-colors hover:border-white/25 hover:text-white"
-          >
-            <Upload size={13} /> Import
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={(e) => onImport(e.target.files?.[0])}
-          />
-        </div>
+    <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col items-center justify-center px-4 py-12 sm:px-8">
+      <header className="mb-10 text-center">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Kanban</h1>
+        <QuoteBlock />
       </header>
 
       <DndContext
@@ -109,7 +90,7 @@ export default function Board() {
         onDragEnd={onDragEnd}
         onDragCancel={() => setActiveId(null)}
       >
-        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
+        <div className="grid w-full grid-cols-1 items-stretch gap-5 md:grid-cols-3">
           {COLUMNS.map((col) => (
             <Column
               key={col.id}
@@ -131,9 +112,30 @@ export default function Board() {
         </DragOverlay>
       </DndContext>
 
-      <p className="mt-10 text-center text-xs text-white/25">
-        Saved in this browser only. Use Export to back up.
-      </p>
+      <div className="mt-10 flex flex-col items-center gap-3 text-xs">
+        <div className="flex gap-2">
+          <button
+            onClick={() => exportBoard(board)}
+            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+          >
+            <Download size={13} /> Export
+          </button>
+          <button
+            onClick={() => fileRef.current?.click()}
+            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+          >
+            <Upload size={13} /> Import
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={(e) => onImport(e.target.files?.[0])}
+          />
+        </div>
+        <p className="text-white/25">Saved in this browser only. Use Export to back up.</p>
+      </div>
     </main>
   );
 }

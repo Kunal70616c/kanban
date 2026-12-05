@@ -12,7 +12,7 @@ type Props = {
 };
 
 const input =
-  "w-full rounded-md border border-white/10 bg-black/30 px-2 py-1.5 text-sm outline-none placeholder:text-white/25 focus:border-white/30";
+  "w-full rounded-md border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none placeholder:text-white/25 focus:border-white/30";
 
 export function SortableCard({ card, onUpdate, onDelete }: Props) {
   const [editing, setEditing] = useState(false);

@@ -5,8 +5,26 @@
 }
 
 body {
-  background: #0a0a0b;
+  background: #040405;
   color: #e7e7ea;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+.star-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+  border-radius: 50%;
+  animation: drift linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-layer { animation: none; }
 }
